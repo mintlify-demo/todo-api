@@ -69,7 +69,6 @@ def require_enterprise(tier: str = Depends(require_api_key)) -> None:
 class TodoCreate(BaseModel):
     title: str = Field(..., min_length=1, max_length=200, description="What needs doing.", examples=["Write the docs"])
     completed: bool = Field(False, description="Whether the todo is already done.", examples=[False])
-    due_date: str | None = Field(None, description="Optional due date (YYYY-MM-DD).", examples=["2026-01-31"])
 
 
 class TodoUpdate(BaseModel):
